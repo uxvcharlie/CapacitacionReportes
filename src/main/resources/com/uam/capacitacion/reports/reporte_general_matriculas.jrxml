@@ -43,72 +43,104 @@ ORDER BY c.nombre, m.fecha_matricula, m.id_matricula]]></query>
 		</element>
 	</title>
 	<columnHeader height="22" splitType="Stretch">
-		<element kind="staticText" uuid="08a7e521-9a26-4959-9b45-f26b90393aa0" mode="Opaque" x="0" y="0" width="45" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="08a7e521-9a26-4959-9b45-f26b90393aa0" x="0" y="0" width="45" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[N.º]]></text>
-			<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="927bfd6e-2108-4480-8b22-cc9cb9c61250" mode="Opaque" x="45" y="0" width="60" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="927bfd6e-2108-4480-8b22-cc9cb9c61250" x="45" y="0" width="60" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Código]]></text>
-			<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="5d4fc6dd-8c76-446e-a156-d05c6f1cc84c" mode="Opaque" x="105" y="0" width="150" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="5d4fc6dd-8c76-446e-a156-d05c6f1cc84c" x="105" y="0" width="150" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" vTextAlign="Middle">
+			<box leftPadding="5">
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Curso]]></text>
-			<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="5e399d4b-34ac-4920-bdc3-a306e14cf3ed" mode="Opaque" x="255" y="0" width="140" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="5e399d4b-34ac-4920-bdc3-a306e14cf3ed" x="255" y="0" width="140" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" vTextAlign="Middle">
+			<box leftPadding="5">
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Participante]]></text>
-			<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="e527359b-8591-46c5-82e8-cd00865de42c" mode="Opaque" x="395" y="0" width="165" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="e527359b-8591-46c5-82e8-cd00865de42c" x="395" y="0" width="165" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" vTextAlign="Middle">
+			<box leftPadding="5">
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Correo]]></text>
-			<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="c8948ccc-acaa-4987-833b-47e60a14018a" mode="Opaque" x="560" y="0" width="65" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="c8948ccc-acaa-4987-833b-47e60a14018a" x="560" y="0" width="65" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Fecha]]></text>
-			<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="f3e3c81a-1bd2-42fe-b363-514ceaf786f9" mode="Opaque" x="625" y="0" width="80" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Right" vTextAlign="Middle">
+		<element kind="staticText" uuid="f3e3c81a-1bd2-42fe-b363-514ceaf786f9" x="625" y="0" width="80" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box rightPadding="5">
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Monto pagado]]></text>
-			<box rightPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
-		<element kind="staticText" uuid="c2f63a11-bb41-4bc7-8027-1113eb594c7c" mode="Opaque" x="705" y="0" width="77" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="c2f63a11-bb41-4bc7-8027-1113eb594c7c" x="705" y="0" width="77" height="22" forecolor="#FFFFFF" backcolor="#2E3748" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.5" lineColor="#C9CED6"/>
+			</box>
 			<text><![CDATA[Estado]]></text>
-			<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 		</element>
 	</columnHeader>
 	<detail>
 		<band height="18" splitType="Stretch">
 			<element kind="textField" uuid="f0f4793e-f029-49f8-a605-ca87ddd5a38e" x="0" y="0" width="45" height="18" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{id_matricula}]]></expression>
-				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="df21b8e1-1a80-4ca9-b61c-aff04f649995" x="45" y="0" width="60" height="18" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{codigo}]]></expression>
-				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="1b6565cd-c5a6-4423-8af2-9f3c78b29733" x="105" y="0" width="150" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<box leftPadding="5">
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{nombre_curso}]]></expression>
-				<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="64464aca-63bf-4d01-9818-68dd1eaf52ac" x="255" y="0" width="140" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<box leftPadding="5">
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{participante}]]></expression>
-				<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="7207d33d-0f7b-4bb8-8121-c80488fc0564" x="395" y="0" width="165" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<box leftPadding="5">
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{correo}]]></expression>
-				<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="070d318e-537c-46b3-a284-170313b09891" x="560" y="0" width="65" height="18" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{fecha_matricula}]]></expression>
-				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="01d990b7-f74d-498d-9ebd-e1b8ed3143a0" x="625" y="0" width="80" height="18" pattern="C$ #,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<box rightPadding="5">
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{monto_pagado}]]></expression>
-				<box rightPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 			<element kind="textField" uuid="10697c89-7d59-4b38-8e79-c48bc1db6ace" x="705" y="0" width="77" height="18" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</box>
 				<expression><![CDATA[$F{estado}]]></expression>
-				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
 			</element>
 		</band>
 	</detail>
@@ -139,9 +171,9 @@ ORDER BY c.nombre, m.fecha_matricula, m.id_matricula]]></query>
 		<element kind="staticText" uuid="1a5e11e2-badb-4389-b9cc-ac67d47da76c" x="477" y="40" width="200" height="20" fontSize="11.0">
 			<text><![CDATA[Suma de montos pagados:]]></text>
 		</element>
-		<element kind="textField" uuid="7d1aa31b-30ac-4f8f-92af-9354c14bf955" mode="Opaque" x="677" y="40" width="105" height="20" backcolor="#E6EAF0" fontSize="11.0" bold="true" pattern="C$ #,##0.00" hTextAlign="Right">
-			<expression><![CDATA[$V{sumaMontos}]]></expression>
+		<element kind="textField" uuid="7d1aa31b-30ac-4f8f-92af-9354c14bf955" x="677" y="40" width="105" height="20" backcolor="#E6EAF0" mode="Opaque" fontSize="11.0" pattern="C$ #,##0.00" bold="true" hTextAlign="Right">
 			<box rightPadding="5"/>
+			<expression><![CDATA[$V{sumaMontos}]]></expression>
 		</element>
 	</summary>
 </jasperReport>
