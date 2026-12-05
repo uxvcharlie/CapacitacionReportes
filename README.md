@@ -146,7 +146,7 @@ En IntelliJ IDEA: File > Open, escoger la carpeta (la reconoce como proyecto Mav
 
 ## Reportes
 
-Los dos usan la fuente DejaVu Sans. La dependencia `jasperreports-fonts` la trae dentro del proyecto, por eso las tildes y la ñ salen bien en el PDF aunque la computadora no tenga esa fuente instalada.
+Los dos `.jrxml` se abrieron y se guardaron en Jaspersoft Studio 7.0.8, por eso tienen el formato que escribe Studio. Los dos usan la fuente DejaVu Sans. La dependencia `jasperreports-fonts` la trae dentro del proyecto, por eso las tildes y la ñ salen bien en el PDF aunque la computadora no tenga esa fuente instalada.
 
 ### Reporte general de matrículas
 
@@ -217,6 +217,7 @@ Todo está en [`evidencias/`](evidencias):
 | `12` y `13` | CUR-999 y cur-001 |
 | `14` y `15` | Error de conexión desde los dos botones |
 | `16` a `18` (PDF) | Reportes que generó la aplicación |
+| `19` y `20` | Los dos `.jrxml` abiertos en Jaspersoft Studio 7.0.8, desde donde se guardaron |
 
 Resultados contra PostgreSQL:
 
