@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.uam.capacitacion.controllers.ReportesMatriculasController"
+      styleClass="raiz" stylesheets="@estilos.css" spacing="14" prefWidth="520">
+    <padding>
+        <Insets top="24" right="28" bottom="20" left="28"/>
+    </padding>
+
+    <Label text="Reportes de capacitación" styleClass="titulo"/>
+    <Separator/>
+
+    <VBox spacing="10" styleClass="seccion">
+        <Label text="Reporte general de matrículas" styleClass="subtitulo"/>
+        <Label text="Muestra todas las matrículas de todos los cursos, con la cantidad total y la suma de lo pagado."
+               wrapText="true" styleClass="ayuda"/>
+        <Button fx:id="btnReporteGeneral" text="Generar reporte general"
+                onAction="#generarReporteGeneral" styleClass="boton"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="seccion">
+        <Label text="Reporte de matrículas por curso" styleClass="subtitulo"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Código del curso" labelFor="$txtCodigoCurso"/>
+            <TextField fx:id="txtCodigoCurso" promptText="Ej.: CUR-001" prefColumnCount="10"
+                       onAction="#generarReportePorCurso"/>
+        </HBox>
+        <Button fx:id="btnReportePorCurso" text="Generar reporte por curso"
+                onAction="#generarReportePorCurso" styleClass="boton"/>
+    </VBox>
+
+    <Label fx:id="lblEstado" wrapText="true" styleClass="estado"/>
+</VBox>
