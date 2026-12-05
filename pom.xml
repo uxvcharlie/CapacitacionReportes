@@ -10,6 +10,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <javafx.version>21.0.6</javafx.version>
+    <jasperreports.version>7.0.8</jasperreports.version>
   </properties>
 
   <dependencies>
@@ -20,6 +21,13 @@
     <!-- Driver JDBC de PostgreSQL -->
     <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.13</version></dependency>
 
+    <!-- JasperReports: la misma versión que Jaspersoft Studio 7.0.8 -->
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports</artifactId><version>${jasperreports.version}</version></dependency>
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-pdf</artifactId><version>${jasperreports.version}</version></dependency>
+    <!-- compila las expresiones Java de los .jrxml en tiempo de ejecución -->
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-jdt</artifactId><version>${jasperreports.version}</version></dependency>
+    <!-- trae la fuente DejaVu Sans que usan los reportes (tildes y ñ en el PDF) -->
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-fonts</artifactId><version>${jasperreports.version}</version></dependency>
   </dependencies>
 
   <build>
