@@ -1,0 +1,35 @@
+                                   Table "academico.cursos"
+     Column     |          Type          | Collation | Nullable |           Default            
+----------------+------------------------+-----------+----------+------------------------------
+ id_curso       | integer                |           | not null | generated always as identity
+ codigo         | character varying(15)  |           | not null | 
+ nombre         | character varying(100) |           | not null | 
+ duracion_horas | integer                |           | not null | 
+ precio         | numeric(10,2)          |           | not null | 
+Indexes:
+    "pk_cursos" PRIMARY KEY, btree (id_curso)
+    "uq_cursos_codigo" UNIQUE CONSTRAINT, btree (codigo)
+Check constraints:
+    "ck_cursos_duracion" CHECK (duracion_horas > 0)
+    "ck_cursos_precio" CHECK (precio >= 0::numeric)
+Referenced by:
+    TABLE "academico.matriculas" CONSTRAINT "fk_matriculas_curso" FOREIGN KEY (id_curso) REFERENCES academico.cursos(id_curso)
+
+                                  Table "academico.matriculas"
+     Column      |          Type          | Collation | Nullable |           Default            
+-----------------+------------------------+-----------+----------+------------------------------
+ id_matricula    | integer                |           | not null | generated always as identity
+ id_curso        | integer                |           | not null | 
+ participante    | character varying(100) |           | not null | 
+ correo          | character varying(120) |           | not null | 
+ fecha_matricula | date                   |           | not null | CURRENT_DATE
+ monto_pagado    | numeric(10,2)          |           | not null | 
+ estado          | character varying(20)  |           | not null | 
+Indexes:
+    "pk_matriculas" PRIMARY KEY, btree (id_matricula)
+Check constraints:
+    "ck_matriculas_estado" CHECK (estado::text = ANY (ARRAY['Activa'::character varying, 'Finalizada'::character varying, 'Cancelada'::character varying]::text[]))
+    "ck_matriculas_monto" CHECK (monto_pagado >= 0::numeric)
+Foreign-key constraints:
+    "fk_matriculas_curso" FOREIGN KEY (id_curso) REFERENCES academico.cursos(id_curso)
+
