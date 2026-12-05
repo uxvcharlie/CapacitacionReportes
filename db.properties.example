@@ -1,0 +1,6 @@
+# Copiar este archivo como db.properties (en esta misma carpeta) y poner los datos reales.
+# db.properties está en .gitignore, así que no se sube al repositorio.
+# También se pueden usar las variables de entorno DB_URL, DB_USER y DB_PASSWORD.
+db.url=jdbc:postgresql://localhost:5432/bdcapacitacion
+db.user=postgres
+db.password=SU_CONTRASEÑA
