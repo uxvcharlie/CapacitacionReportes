@@ -1,0 +1,21 @@
+Comparación de los PDF generados por la aplicación con la misma consulta en psql
+Fecha: 2026-12-04 18:31
+
+== 16_reporte_general.pdf (sin filtro) ==
+Filas (id, fecha, monto) y orden: IGUALES, 18 filas
+psql: cantidad=18  suma=26000.00
+PDF : Cantidad total de matrículas: 18 Suma de montos pagados: C$ 26,000.00 
+Fuentes del PDF: AQRYGU+DejaVuSans-Bold EACZOC+DejaVuSans 
+
+== 17_reporte_curso_CUR-001.pdf (WHERE c.codigo = 'CUR-001') ==
+Filas (id, fecha, monto) y orden: IGUALES, 5 filas
+psql: cantidad=5  suma=5000.00
+PDF : Cantidad de matrículas: 5 Suma de montos pagados: C$ 5,000.00 
+Fuentes del PDF: BUXSJR+DejaVuSans-Bold SLBEKC+DejaVuSans 
+
+== 18_reporte_curso_CUR-002.pdf (WHERE c.codigo = 'CUR-002') ==
+Filas (id, fecha, monto) y orden: IGUALES, 5 filas
+psql: cantidad=5  suma=9250.00
+PDF : Cantidad de matrículas: 5 Suma de montos pagados: C$ 9,250.00 
+Fuentes del PDF: WJGVMT+DejaVuSans-Bold VBLZAS+DejaVuSans 
+

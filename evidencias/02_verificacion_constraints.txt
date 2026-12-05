@@ -1,0 +1,84 @@
+== Conteos ==
+ cursos | matriculas 
+--------+------------
+      6 |         18
+(1 row)
+
+== Matrículas por curso (incluye cursos sin matrículas) ==
+ codigo  |             nombre              | matriculas | monto_pagado 
+---------+---------------------------------+------------+--------------
+ CUR-001 | Excel avanzado para empresas    |          5 |      5000.00
+ CUR-002 | Programación en Python          |          5 |      9250.00
+ CUR-003 | Redes Cisco CCNA I              |          3 |      9500.00
+ CUR-004 | Diseño gráfico con Canva        |          3 |      1350.00
+ CUR-005 | Atención al cliente             |          2 |       900.00
+ CUR-006 | Inglés técnico para informática |          0 |            0
+(6 rows)
+
+== Matrículas por estado ==
+   estado   | count 
+------------+-------
+ Activa     |     9
+ Cancelada  |     3
+ Finalizada |     6
+(3 rows)
+
+== 1. FK: matrícula con un curso que no existe (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:27: ERROR:  insert or update on table "matriculas" violates foreign key constraint "fk_matriculas_curso"
+DETAIL:  Key (id_curso)=(999) is not present in table "cursos".
+ROLLBACK
+== 2. UNIQUE: código de curso repetido (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:33: ERROR:  duplicate key value violates unique constraint "uq_cursos_codigo"
+DETAIL:  Key (codigo)=(CUR-001) already exists.
+ROLLBACK
+== 3. CHECK: duración en cero (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:39: ERROR:  new row for relation "cursos" violates check constraint "ck_cursos_duracion"
+DETAIL:  Failing row contains (11, CUR-900, Curso sin horas, 0, 100.00).
+ROLLBACK
+== 4. CHECK: precio negativo (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:45: ERROR:  new row for relation "cursos" violates check constraint "ck_cursos_precio"
+DETAIL:  Failing row contains (12, CUR-901, Curso con precio negativo, 10, -1.00).
+ROLLBACK
+== 5. CHECK: monto pagado negativo (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:51: ERROR:  new row for relation "matriculas" violates check constraint "ck_matriculas_monto"
+DETAIL:  Failing row contains (25, 1, Prueba, prueba@correo.com, 2026-12-04, -50.00, Activa).
+ROLLBACK
+== 6. CHECK: estado fuera del catálogo (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:57: ERROR:  new row for relation "matriculas" violates check constraint "ck_matriculas_estado"
+DETAIL:  Failing row contains (26, 1, Prueba, prueba@correo.com, 2026-12-04, 100.00, Pendiente).
+ROLLBACK
+== 7. VARCHAR(15): código de 16 caracteres (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:63: ERROR:  value too long for type character varying(15)
+ROLLBACK
+== 8. NOT NULL: matrícula sin participante (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:69: ERROR:  null value in column "participante" of relation "matriculas" violates not-null constraint
+DETAIL:  Failing row contains (27, 1, null, prueba@correo.com, 2026-12-04, 100.00, Activa).
+ROLLBACK
+== 9. FK: borrar un curso que tiene matrículas (debe fallar) ==
+BEGIN
+psql:sql/verificacion_constraints.sql:74: ERROR:  update or delete on table "cursos" violates foreign key constraint "fk_matriculas_curso" on table "matriculas"
+DETAIL:  Key (id_curso)=(1) is still referenced from table "matriculas".
+ROLLBACK
+== 10. DEFAULT: matrícula sin fecha toma CURRENT_DATE (debe funcionar) ==
+BEGIN
+ id_matricula | fecha_matricula | es_hoy 
+--------------+-----------------+--------
+           28 | 2026-12-04      | t
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+== Conteos después de las pruebas (deben ser los mismos) ==
+ cursos | matriculas 
+--------+------------
+      6 |         18
+(1 row)
+

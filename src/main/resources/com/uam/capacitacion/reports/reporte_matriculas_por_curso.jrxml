@@ -1,0 +1,178 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="reporte_matriculas_por_curso" language="java" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="25" bottomMargin="20" uuid="3e7df962-ce64-413c-b031-e11c4d28be3b">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Capacitacion"/>
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="9.0"/>
+	<parameter name="P_CODIGO_CURSO" class="java.lang.String">
+		<description><![CDATA[Código único del curso (por ejemplo CUR-001)]]></description>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT c.id_curso,
+       c.codigo,
+       c.nombre AS nombre_curso,
+       c.duracion_horas,
+       c.precio,
+       m.id_matricula,
+       m.participante,
+       m.correo,
+       m.fecha_matricula,
+       m.monto_pagado,
+       m.estado
+FROM academico.cursos c
+     JOIN academico.matriculas m ON m.id_curso = c.id_curso
+WHERE c.codigo = $P{P_CODIGO_CURSO}
+ORDER BY m.fecha_matricula, m.id_matricula]]></query>
+	<field name="id_curso" class="java.lang.Integer"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="nombre_curso" class="java.lang.String"/>
+	<field name="duracion_horas" class="java.lang.Integer"/>
+	<field name="precio" class="java.math.BigDecimal"/>
+	<field name="id_matricula" class="java.lang.Integer"/>
+	<field name="participante" class="java.lang.String"/>
+	<field name="correo" class="java.lang.String"/>
+	<field name="fecha_matricula" class="java.sql.Date"/>
+	<field name="monto_pagado" class="java.math.BigDecimal"/>
+	<field name="estado" class="java.lang.String"/>
+	<variable name="cantidadMatriculas" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{id_matricula}]]></expression>
+	</variable>
+	<variable name="sumaMontos" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{monto_pagado}]]></expression>
+	</variable>
+	<group name="grupoCurso">
+		<expression><![CDATA[$F{id_curso}]]></expression>
+		<groupHeader>
+			<band height="104">
+				<element kind="rectangle" uuid="88007639-4ec0-4992-a3a8-c4e32587f9cc" mode="Opaque" x="0" y="4" width="535" height="66" backcolor="#F1F3F7">
+					<pen lineWidth="0.5" lineColor="#C9CED6"/>
+				</element>
+				<element kind="staticText" uuid="a11416ec-c305-4fa4-9a4c-c242d9d0c9d5" x="10" y="10" width="60" height="16" bold="true">
+					<text><![CDATA[Código:]]></text>
+				</element>
+				<element kind="textField" uuid="e39468e7-8944-4b16-9ad8-567c161e3d90" x="70" y="10" width="120" height="16" bold="true" fontSize="10.0">
+					<expression><![CDATA[$F{codigo}]]></expression>
+				</element>
+				<element kind="staticText" uuid="cd5e6af0-e9d0-4c52-b359-8c7747a4218d" x="10" y="28" width="60" height="16" bold="true">
+					<text><![CDATA[Curso:]]></text>
+				</element>
+				<element kind="textField" uuid="23b69695-b1dc-4fd6-830c-d073a3265db6" x="70" y="28" width="455" height="16" bold="true" fontSize="10.0" textAdjust="ScaleFont">
+					<expression><![CDATA[$F{nombre_curso}]]></expression>
+				</element>
+				<element kind="staticText" uuid="787a563c-72b5-4864-aa48-dbdde7af1e36" x="10" y="46" width="60" height="16" bold="true">
+					<text><![CDATA[Duración:]]></text>
+				</element>
+				<element kind="textField" uuid="dd0ce015-fa48-4eab-899b-cdfd55fc5e86" x="70" y="46" width="120" height="16">
+					<expression><![CDATA[$F{duracion_horas} + " horas"]]></expression>
+				</element>
+				<element kind="staticText" uuid="393e373c-3d1e-42ce-9554-a74b2f26d4a1" x="260" y="46" width="50" height="16" bold="true">
+					<text><![CDATA[Precio:]]></text>
+				</element>
+				<element kind="textField" uuid="ed466ad2-0e0a-4168-9f87-53fc7f9949f9" x="310" y="46" width="150" height="16" pattern="C$ #,##0.00">
+					<expression><![CDATA[$F{precio}]]></expression>
+				</element>
+				<element kind="staticText" uuid="5844e8ed-6e66-43cb-89b9-9af81885ca83" mode="Opaque" x="0" y="82" width="50" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[N.º]]></text>
+					<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+				<element kind="staticText" uuid="9aea19ff-c934-442f-aa6f-8cc39533dcd7" mode="Opaque" x="50" y="82" width="140" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" vTextAlign="Middle">
+					<text><![CDATA[Participante]]></text>
+					<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+				<element kind="staticText" uuid="505c075a-994e-4e86-9519-a745b7383ee8" mode="Opaque" x="190" y="82" width="140" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" vTextAlign="Middle">
+					<text><![CDATA[Correo]]></text>
+					<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+				<element kind="staticText" uuid="231fe13c-8b53-4909-8232-fee42a4c396e" mode="Opaque" x="330" y="82" width="65" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[Fecha]]></text>
+					<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+				<element kind="staticText" uuid="fe6c76ce-d51e-4a92-a113-3f2bf515ed42" mode="Opaque" x="395" y="82" width="80" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Right" vTextAlign="Middle">
+					<text><![CDATA[Monto pagado]]></text>
+					<box rightPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+				<element kind="staticText" uuid="069dba76-5d08-4de1-846d-cc341e2629b5" mode="Opaque" x="475" y="82" width="60" height="22" forecolor="#FFFFFF" backcolor="#2E3748" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[Estado]]></text>
+					<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="82" splitType="Stretch">
+		<element kind="staticText" uuid="89d63433-0206-4fa8-acf7-f4824e7f03fa" x="0" y="0" width="535" height="26" forecolor="#1F2A44" fontSize="18.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[CENTRO DE CAPACITACIÓN PROFESIONAL]]></text>
+		</element>
+		<element kind="staticText" uuid="5dbd8996-df74-4f68-ad9e-86420b1374a6" x="0" y="30" width="535" height="20" fontSize="13.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Reporte de matrículas por curso]]></text>
+		</element>
+		<element kind="line" uuid="1e72573a-8e6b-4c0f-9852-761739710dc7" x="0" y="58" width="535" height="1">
+			<pen lineWidth="0.75" lineColor="#9AA0A8"/>
+		</element>
+		<element kind="textField" uuid="794d6a31-6779-4465-9c93-ac424d755fc7" x="0" y="62" width="535" height="16" fontSize="9.0" hTextAlign="Right">
+			<expression><![CDATA["Fecha de emisión: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<element kind="textField" uuid="6ed5840d-500d-484d-b168-51b5664465ee" x="0" y="0" width="50" height="18" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{id_matricula}]]></expression>
+				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+			<element kind="textField" uuid="8c22ed4a-1cca-4f1a-be7f-6f3fcfd93a1f" x="50" y="0" width="140" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<expression><![CDATA[$F{participante}]]></expression>
+				<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+			<element kind="textField" uuid="6fff7d06-7815-4108-8955-290ce540757e" x="190" y="0" width="140" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<expression><![CDATA[$F{correo}]]></expression>
+				<box leftPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+			<element kind="textField" uuid="5a322129-662e-4416-8e12-425288881110" x="330" y="0" width="65" height="18" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{fecha_matricula}]]></expression>
+				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+			<element kind="textField" uuid="2f3b86c1-4b68-4883-8b8a-e56c9423ba76" x="395" y="0" width="80" height="18" pattern="C$ #,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$F{monto_pagado}]]></expression>
+				<box rightPadding="5"><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+			<element kind="textField" uuid="cff6e5b2-d7d2-49ac-9eb0-f65df707828f" x="475" y="0" width="60" height="18" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{estado}]]></expression>
+				<box><pen lineWidth="0.5" lineColor="#C9CED6"/></box>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="26" splitType="Stretch">
+		<element kind="line" uuid="df0de727-a8fb-4765-8102-4bcf26e103be" x="0" y="4" width="535" height="1">
+			<pen lineWidth="0.5" lineColor="#9AA0A8"/>
+		</element>
+		<element kind="staticText" uuid="5ab4ee35-81e7-4ef2-a6d6-891647a08da0" x="0" y="8" width="300" height="16" forecolor="#555555" fontSize="8.0">
+			<text><![CDATA[Centro de capacitación profesional]]></text>
+		</element>
+		<element kind="textField" uuid="0a0af0a6-b0d4-4d56-ad57-1b9449cf593c" x="355" y="8" width="140" height="16" forecolor="#555555" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></expression>
+		</element>
+		<element kind="textField" uuid="b373787b-0749-4605-bc7c-f71c2d21c263" x="495" y="8" width="40" height="16" forecolor="#555555" fontSize="8.0" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="70" splitType="Stretch">
+		<element kind="line" uuid="1dc91686-d577-453a-b12f-c3b0e968bd3c" x="0" y="8" width="535" height="1">
+			<pen lineWidth="0.75" lineColor="#9AA0A8"/>
+		</element>
+		<element kind="staticText" uuid="14bbfec8-9cf4-4d4a-bacd-c306afff9ec2" x="230" y="16" width="200" height="20" fontSize="11.0">
+			<text><![CDATA[Cantidad de matrículas:]]></text>
+		</element>
+		<element kind="textField" uuid="78033d26-33c8-46de-868f-11e3c2dc59a0" x="430" y="16" width="105" height="20" fontSize="11.0" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$V{cantidadMatriculas}]]></expression>
+		</element>
+		<element kind="staticText" uuid="a2543376-a5ff-4ac3-bb96-96ebe3b0b689" x="230" y="40" width="200" height="20" fontSize="11.0">
+			<text><![CDATA[Suma de montos pagados:]]></text>
+		</element>
+		<element kind="textField" uuid="15999db6-f5fe-4563-9120-09092c1ea995" mode="Opaque" x="430" y="40" width="105" height="20" backcolor="#E6EAF0" fontSize="11.0" bold="true" pattern="C$ #,##0.00" hTextAlign="Right">
+			<expression><![CDATA[$V{sumaMontos}]]></expression>
+			<box rightPadding="5"/>
+		</element>
+	</summary>
+	<noData height="60" splitType="Stretch">
+		<element kind="textField" uuid="da80eb13-0b2a-4e7d-a4ee-6f180dee29df" x="0" y="20" width="535" height="20" fontSize="11.0" hTextAlign="Center">
+			<expression><![CDATA["El curso " + $P{P_CODIGO_CURSO} + " no tiene matrículas registradas."]]></expression>
+		</element>
+	</noData>
+</jasperReport>
