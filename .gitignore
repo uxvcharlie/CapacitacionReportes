@@ -1,0 +1,17 @@
+# Compilación
+target/
+out/
+
+# Credenciales locales (copiar db.properties.example a db.properties)
+db.properties
+.env
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# PDFs que genera la app al usarla
+reportes-generados/
+
+# Jaspersoft Studio
+*.jasper
