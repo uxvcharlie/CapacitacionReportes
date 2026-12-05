@@ -10,9 +10,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperPrint;
 
 import java.nio.file.Path;
+import java.sql.SQLException;
 
 /**
  * Controller de reportes-matriculas.fxml.
@@ -108,6 +110,14 @@ public class ReportesMatriculasController {
             Throwable error = tarea.getException();
             if (error instanceof CursoNoValidoException) {
                 mostrarAlerta(Alert.AlertType.WARNING, "Curso no válido para el reporte", error.getMessage());
+            } else if (error instanceof SQLException) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de conexión",
+                        "No se pudo conectar con la base de datos bdcapacitacion.\n"
+                                + "Revise que PostgreSQL esté encendido y que db.properties sea correcto.\n\n"
+                                + "Detalle: " + error.getMessage());
+            } else if (error instanceof JRException) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error al generar el reporte",
+                        "JasperReports no pudo generar el reporte.\n\nDetalle: " + error.getMessage());
             } else {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error inesperado",
                         "Ocurrió un error al generar el reporte.\n\nDetalle: " + error);
