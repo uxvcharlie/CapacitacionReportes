@@ -1,0 +1,50 @@
+.raiz {
+    -fx-background-color: #f4f5f7;
+    -fx-font-size: 13px;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a44;
+}
+
+.seccion {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #d8dce3;
+    -fx-border-radius: 6;
+    -fx-padding: 14;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e3748;
+}
+
+.ayuda {
+    -fx-text-fill: #5b6270;
+}
+
+.boton {
+    -fx-background-color: #6b2c3e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+
+.boton:hover {
+    -fx-background-color: #82374c;
+}
+
+.boton:disabled {
+    -fx-opacity: 0.6;
+}
+
+.estado {
+    -fx-text-fill: #3d4452;
+    -fx-font-size: 11px;
+}
